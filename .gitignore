@@ -2,7 +2,6 @@
 target/
 dist/
 *.class
-
 # logs and runtime
 logs/
 *.log
