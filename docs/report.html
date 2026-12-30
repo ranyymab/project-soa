@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport - Systeme Hospitalier Interoperable</title>
+<style>
+@page { size: A4; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1c2a3a; font-size: 10.2pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 296.5mm; box-sizing: border-box; padding: 14mm 14mm 12mm; page-break-after: always; position: relative; background: #fff; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+h2.sec { display: flex; align-items: center; gap: 9px; font-size: 16pt; color: #0b2e59; margin: 0 0 8px; letter-spacing: -.01em; }
+h2.sec .num { width: 26px; height: 26px; border-radius: 8px; background: #0f3d74; color: #fff; font-size: 11pt; display: inline-grid; place-items: center; flex: none; }
+h3 { font-size: 11pt; color: #1257a6; margin: 13px 0 5px; }
+p { margin: 0 0 7px; text-align: justify; }
+ul { margin: 0 0 8px; padding-left: 17px; }
+li { margin-bottom: 2.5px; }
+table { width: 100%; border-collapse: collapse; margin: 5px 0 10px; }
+th { background: #0f3d74; color: #fff; text-align: left; padding: 5px 6px; font-size: 8.6pt; font-weight: 600; }
+td { border: 1px solid #d9e4f0; padding: 4px 6px; font-size: 8.5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f6faff; }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.2pt; background: #eef4fb; padding: 1px 4px; border-radius: 4px; color: #0b3a74; }
+.sec-line { height: 3px; width: 100%; background: linear-gradient(90deg, #0f3d74, #2b7de9, #e2efff); border-radius: 3px; margin-bottom: 12px; }
+.lead { color: #44566c; font-size: 10pt; }
+.note { background: #f2f7fd; border-left: 4px solid #2b7de9; border-radius: 0 8px 8px 0; padding: 7px 10px; font-size: 9pt; margin: 8px 0; }
+.note.amber { background: #fff8ec; border-left-color: #e69a2d; }
+.two { display: flex; gap: 12px; align-items: flex-start; }
+.two > div { flex: 1; }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 7.8pt; font-weight: 700; }
+.tag.rest { background: #dbeafe; color: #1d4ed8; }
+.tag.soap { background: #ffedd5; color: #c2410c; }
+.tag.ui { background: #ede9fe; color: #6d28d9; }
+.kpi-row { display: flex; gap: 8px; margin: 8px 0 12px; }
+.kpi { flex: 1; border: 1px solid #d9e4f0; border-radius: 10px; padding: 8px 10px; background: #f8fbff; }
+.kpi strong { display: block; font-size: 15pt; color: #0b2e59; line-height: 1.1; }
+.kpi span { font-size: 8.2pt; color: #64748b; }
+.footer { position: absolute; left: 14mm; right: 14mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7c8da3; border-top: 1px solid #e3ecf6; padding-top: 4px; }
+img.shot { width: 100%; border: 1px solid #cfdcea; border-radius: 8px; display: block; }
+.p8 img.shot { max-height: 42mm; object-fit: contain; object-position: top; background: #f6faff; }
+.figcap { font-size: 8.2pt; color: #64748b; text-align: center; margin: 4px 0 10px; }
+.cover { background: linear-gradient(150deg, #05162e 0%, #0b2e59 48%, #1653a3 100%); color: #fff; padding: 0; }
+.cover-inner { position: relative; height: 100%; box-sizing: border-box; padding: 16mm 16mm 14mm; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.cover .c1 { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(70,140,240,.45), transparent 65%); top: -140px; right: -120px; }
+.cover .c2 { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(20,184,166,.32), transparent 65%); bottom: -120px; left: -110px; }
+.cover .ring { position: absolute; width: 330px; height: 330px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); right: -70px; bottom: 120px; }
+.cover-head { position: relative; display: flex; justify-content: space-between; align-items: flex-start; font-size: 9.5pt; color: #cfe2fa; line-height: 1.55; }
+.cover-head strong { color: #fff; font-size: 11pt; letter-spacing: .02em; }
+.cover-mid { position: relative; text-align: left; margin-top: 4mm; }
+.cover-logo { width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(135deg, #fff, #cfe4ff); color: #1257a6; display: grid; place-items: center; box-shadow: 0 14px 34px rgba(0,0,0,.35); margin-bottom: 16px; }
+.cover-kicker { text-transform: uppercase; letter-spacing: .16em; font-size: 9.5pt; color: #9fc6fb; font-weight: 600; margin-bottom: 8px; }
+.cover h1 { font-size: 37pt; line-height: 1.08; margin: 0 0 10px; letter-spacing: -.03em; }
+.cover .subtitle { font-size: 15pt; color: #d7e8fd; font-weight: 300; margin-bottom: 18px; }
+.cover-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.cover-pills span { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 5px 12px; font-size: 9pt; color: #e6f1ff; }
+.cover-bottom { position: relative; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255,255,255,.2); padding-top: 10px; }
+.cover-bottom .who { font-size: 10.5pt; line-height: 1.6; color: #d7e8fd; }
+.cover-bottom .who strong { color: #fff; }
+.cover-bottom .year { text-align: right; font-size: 9.5pt; color: #b7d2f3; line-height: 1.6; }
+.toc { list-style: none; padding: 0; margin: 10px 0 0; }
+.toc li { display: flex; align-items: baseline; gap: 8px; padding: 7px 4px; border-bottom: 1px dashed #d9e4f0; font-size: 10.5pt; }
+.toc .n { width: 24px; height: 24px; border-radius: 7px; background: #e6f0fb; color: #1257a6; display: inline-grid; place-items: center; font-weight: 700; font-size: 9pt; flex: none; }
+.toc .t { flex: 1; font-weight: 600; color: #17324f; }
+.toc .d { color: #64748b; font-size: 8.8pt; }
+svg.diagram { width: 100%; height: auto; display: block; border: 1px solid #d9e4f0; border-radius: 10px; background: #fbfdff; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div class="page cover">
+  <div class="cover-inner">
+    <div class="c1"></div><div class="c2"></div><div class="ring"></div>
+    <div class="cover-head">
+      <div>
+        <strong>École Supérieure des Sciences et de la Technologie de Hammam Sousse</strong><br>
+        Année Universitaire 2026-2027<br>
+        Auditoire : 3ème année Licence Informatique
+      </div>
+      <div style="text-align:right">
+        Module : <strong>SOA et Services Web</strong><br>
+        Projet : application distribuée complète<br>
+        Rapport descriptif
+      </div>
+    </div>
+
+    <div class="cover-mid">
+      <div class="cover-logo">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M19 8h-5V3h-4v5H5v4h5v9h4v-9h5V8z"/></svg>
+      </div>
+      <div class="cover-kicker">Projet SOA et Services Web</div>
+      <h1>Système Hospitalier<br>Interopérable</h1>
+      <div class="subtitle">Patients, rendez-vous, ordonnances et analyses de laboratoire</div>
+      <div class="cover-pills">
+        <span>4 microservices REST (JAX-RS / Jersey)</span>
+        <span>1 service SOAP hérité (JAX-WS / WSDL)</span>
+        <span>JPA / Hibernate - MariaDB</span>
+        <span>Saga avec compensation</span>
+        <span>Interface React + Vite</span>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="who">
+        Réalisé par : <strong>Ranim Abich Ben Khaled</strong> et <strong>Islem Taher</strong><br>
+        Encadrant : enseignant du module SOA et Services Web
+      </div>
+      <div class="year">
+        ESSTHS - Hammam Sousse<br>
+        2026-2027
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2 : SOMMAIRE + S1 + S2 ===================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">0</span>Sommaire</h2>
+  <div class="sec-line"></div>
+  <ul class="toc">
+    <li><span class="n">1</span><span class="t">Sujet choisi et fonctionnalités retenues</span><span class="d">domaine, périmètre, règles métier</span></li>
+    <li><span class="n">2</span><span class="t">Liste des services et leurs rôles</span><span class="d">REST, SOAP, consommateurs</span></li>
+    <li><span class="n">3</span><span class="t">Base de données de chaque service</span><span class="d">schémas, tables, indépendance</span></li>
+    <li><span class="n">4</span><span class="t">Diagramme d'architecture</span><span class="d">services, bases, flux REST et SOAP</span></li>
+    <li><span class="n">5</span><span class="t">Diagramme de séquence du flux critique avec cas d'échec</span><span class="d">Saga et compensation</span></li>
+    <li><span class="n">6</span><span class="t">Tests, gestion des erreurs et démonstration</span><span class="d">56 vérifications API, Postman, pannes</span></li>
+    <li><span class="n">7</span><span class="t">Authentification, rôles et interface</span><span class="d">4 tableaux de bord</span></li>
+    <li><span class="n">8</span><span class="t">Répartition du travail entre les membres</span><span class="d">tâches et livrables</span></li>
+  </ul>
+
+  <h2 class="sec" style="margin-top:16px"><span class="num">1</span>Sujet choisi et fonctionnalités retenues</h2>
+  <div class="sec-line"></div>
+  <p class="lead"><strong>Sujet : Système hospitalier interopérable (domaine Santé).</strong> L'application gère le parcours d'un patient
+  depuis son enregistrement à l'accueil jusqu'à la validation de son résultat d'analyse. Elle reproduit la situation d'une entreprise :
+  un système d'information ancien (laboratoire) expose un contrat SOAP figé (WSDL) et doit cohabiter avec de nouveaux
+  microservices REST.</p>
+
+  <h3>Fonctionnalités retenues</h3>
+  <ul>
+    <li><strong>Patients :</strong> enregistrement, liste, recherche (nom, email, téléphone), fiche détaillée, modification, désactivation / réactivation, dossier patient (rendez-vous, ordonnances, historique laboratoire).</li>
+    <li><strong>Rendez-vous :</strong> création, sélection patient / médecin, date, heure et durée, vérification de disponibilité, modification, confirmation, clôture, annulation, filtres par médecin / statut / patient, calendrier mensuel. Règles : un médecin ne peut pas avoir deux rendez-vous qui se chevauchent ; un rendez-vous annulé ne bloque plus le créneau ; le patient doit exister.</li>
+    <li><strong>Ordonnances :</strong> création par le médecin avec plusieurs médicaments (posologie, fréquence, durée, instructions), consultation, modification, annulation, suppression, et demande d'analyse de laboratoire depuis l'ordonnance.</li>
+    <li><strong>Laboratoire :</strong> demande d'analyse (CBC, GLUCOSE, CHOLESTEROL), envoi au système SOAP hérité, démarrage, récupération du résultat, validation par le médecin, annulation, catalogue des analyses.</li>
+    <li><strong>Interopérabilité SOAP :</strong> vrai échange SOAP/XML avec WSDL, trois opérations, faults typés, client JAX-WS dans <span class="mono">laboratory-service</span>.</li>
+    <li><strong>Transaction distribuée :</strong> Saga simple avec compensation lors de la création d'une analyse (échec SOAP → analyse annulée, code 502 ou 400).</li>
+    <li><strong>Interface web :</strong> connexion avec 4 comptes de rôle, un tableau de bord différent par rôle, design animé avec icônes SVG, connecté uniquement au vrai backend.</li>
+  </ul>
+  <div class="note">Toutes les données (patients, médecins, ordonnances, analyses, résultats) sont fictives et servent uniquement à la démonstration.</div>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 2</span></div>
+</div>
+<div class="page">
+  <h2 class="sec" style="margin-top:14px"><span class="num">2</span>Liste des services et leurs rôles</h2>
+  <div class="sec-line"></div>
+  <table>
+    <tr><th style="width:21%">Service</th><th style="width:11%">Type</th><th>Rôle</th><th style="width:15%">Port / Techno</th></tr>
+    <tr><td><strong>patient-service</strong></td><td><span class="tag rest">REST</span></td><td>Gère les patients : CRUD, recherche, désactivation / réactivation, exposition des patients aux autres services.</td><td>8081 - JAX-RS / Jersey</td></tr>
+    <tr><td><strong>appointment-service</strong></td><td><span class="tag rest">REST</span></td><td>Gère les médecins et les rendez-vous : CRUD, disponibilité, conflits, confirmation, clôture, annulation. Vérifie l'existence du patient par appel REST.</td><td>8082 - JAX-RS / Jersey</td></tr>
+    <tr><td><strong>prescription-service</strong></td><td><span class="tag rest">REST</span></td><td>Gère les ordonnances et leurs lignes de médicaments. Vérifie le patient par REST et relaie les demandes d'analyse vers le laboratoire.</td><td>8083 - JAX-RS / Jersey</td></tr>
+    <tr><td><strong>laboratory-service</strong></td><td><span class="tag rest">REST</span> + client SOAP</td><td>Gère les analyses : création, démarrage, récupération du résultat, validation, annulation. Orchestre la Saga et appelle le système SOAP hérité (client JAX-WS). Vérifie patient et ordonnance par REST.</td><td>8084 - JAX-RS / Jersey + JAX-WS</td></tr>
+    <tr><td><strong>legacy-lab-soap-service</strong></td><td><span class="tag soap">SOAP</span></td><td>Système d'information du laboratoire ancien (simulé) : reçoit les demandes, simule l'analyseur (environ 5 s), expose le statut et le résultat. Contrat WSDL figé, faults typés.</td><td>8085 - JAX-WS / Metro</td></tr>
+    <tr><td><strong>hospital-frontend</strong></td><td><span class="tag ui">Client</span></td><td>Interface React + Vite : consomme les 4 API REST, affiche les tableaux de bord par rôle et pilote le parcours complet.</td><td>5173 - React 18</td></tr>
+  </table>
+  <div class="note amber"><strong>Consommateur d'événements :</strong> aucun. Le projet n'utilise pas de broker (pas de RabbitMQ / Kafka) : tous les échanges sont synchrones (REST/JSON et SOAP/XML), ce qui reste simple à démontrer et à défendre. Les appels entre services sont : rendez-vous → patient, ordonnance → patient, ordonnance → laboratoire, laboratoire → patient, laboratoire → ordonnance, laboratoire → SOAP.</div>
+
+  <h3>Endpoints principaux (JSON)</h3>
+  <table>
+    <tr><th style="width:19%">Ressource</th><th>Méthodes HTTP</th></tr>
+    <tr><td><strong>Patients</strong></td><td><span class="mono">GET /api/patients</span> - <span class="mono">POST /api/patients</span> - <span class="mono">GET /api/patients/{id}</span> - <span class="mono">PUT /api/patients/{id}</span> - <span class="mono">DELETE /api/patients/{id}</span> - <span class="mono">POST /api/patients/{id}/reactivate</span></td></tr>
+    <tr><td><strong>Rendez-vous</strong></td><td><span class="mono">GET /api/appointments</span> - <span class="mono">POST /api/appointments</span> - <span class="mono">GET /api/appointments/{id}</span> - <span class="mono">PUT /api/appointments/{id}</span> - <span class="mono">DELETE /api/appointments/{id}</span> - <span class="mono">POST /api/appointments/{id}/confirm | complete | cancel</span> - <span class="mono">GET /api/appointments/availability</span> - <span class="mono">GET/POST /api/doctors</span></td></tr>
+    <tr><td><strong>Ordonnances</strong></td><td><span class="mono">GET /api/prescriptions</span> - <span class="mono">POST /api/prescriptions</span> - <span class="mono">GET /api/prescriptions/{id}</span> - <span class="mono">PUT /api/prescriptions/{id}</span> - <span class="mono">DELETE /api/prescriptions/{id}</span> - <span class="mono">POST /api/prescriptions/{id}/cancel</span> - <span class="mono">POST /api/prescriptions/{id}/lab-requests</span></td></tr>
+    <tr><td><strong>Analyses</strong></td><td><span class="mono">GET /api/analyses</span> - <span class="mono">POST /api/analyses</span> - <span class="mono">GET /api/analyses/{id}</span> - <span class="mono">PUT /api/analyses/{id}</span> - <span class="mono">DELETE /api/analyses/{id}</span> - <span class="mono">POST /api/analyses/{id}/start | fetch-result | validate | cancel</span> - <span class="mono">GET /api/analyses/catalog</span></td></tr>
+    <tr><td><strong>SOAP hérité</strong></td><td><span class="mono">submitAnalysisRequest</span>, <span class="mono">getAnalysisStatus</span>, <span class="mono">getAnalysisResult</span> - endpoint <span class="mono">http://127.0.0.1:8085/legacy-lab</span>, WSDL <span class="mono">?wsdl</span></td></tr>
+  </table>
+  <div class="note">Chaque service expose ses endpoints sous <span class="mono">/api</span> via sa classe <span class="mono">RestRouter</span> (<span class="mono">@ApplicationPath("/api")</span>) et renvoie du JSON. Les erreurs utilisent le même format JSON : <span class="mono">{ "status": 404, "error": "Not Found", "message": "..." }</span>.</div>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 3</span></div>
+</div>
+
+<!-- ===================== PAGE 3 : BASES DE DONNEES ===================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">3</span>Base de données de chaque service</h2>
+  <div class="sec-line"></div>
+  <p class="lead">Chaque service possède sa propre base MariaDB et sa propre configuration JPA (<span class="mono">persistence.xml</span>).
+  Aucun service n'accède à la base d'un autre service : les échanges passent uniquement par les API REST ou SOAP.</p>
+
+  <table>
+    <tr><th style="width:19%">Base / service</th><th style="width:20%">Table</th><th>Colonnes principales</th></tr>
+    <tr>
+      <td><strong>hospital_patient</strong><br>patient-service</td>
+      <td><strong>patients</strong></td>
+      <td><span class="mono">id, first_name, last_name, date_of_birth, gender, phone, email, address, active, created_at</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><strong>hospital_appointment</strong><br>appointment-service</td>
+      <td><strong>doctors</strong></td>
+      <td><span class="mono">id, first_name, last_name, specialty, active</span></td>
+    </tr>
+    <tr>
+      <td><strong>appointments</strong></td>
+      <td><span class="mono">id, patient_id, patient_name, doctor_id, doctor_name, specialty, appointment_date_time, duration_minutes, reason, status, created_at, updated_at</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><strong>hospital_prescription</strong><br>prescription-service</td>
+      <td><strong>prescriptions</strong></td>
+      <td><span class="mono">id, patient_id, patient_name, doctor_name, issued_at, notes, status, created_at</span></td>
+    </tr>
+    <tr>
+      <td><strong>prescription_items</strong></td>
+      <td><span class="mono">id, prescription_id (FK), medication_name, dosage, frequency, duration_days, instructions</span></td>
+    </tr>
+    <tr>
+      <td><strong>hospital_lab</strong><br>laboratory-service</td>
+      <td><strong>analyses</strong></td>
+      <td><span class="mono">id, patient_id, patient_name, prescription_id, analysis_code, analysis_name, requested_by, status, legacy_request_id, legacy_status, result_value, result_unit, reference_range, interpretation, result_at, validated_by, validated_at, notes, created_at, updated_at</span></td>
+    </tr>
+    <tr>
+      <td><strong>hospital_legacy</strong><br>legacy-lab-soap-service</td>
+      <td><strong>legacy_lab_request</strong></td>
+      <td><span class="mono">id, request_id, patient_ref, prescription_ref, analysis_code, requested_by, result_value, unit, reference_range, interpretation, submitted_at, completed_at</span></td>
+    </tr>
+  </table>
+
+  <h3>Choix de conception</h3>
+  <ul>
+    <li><strong>Une base par service :</strong> les identifiants <span class="mono">patient_id</span>, <span class="mono">prescription_id</span> et <span class="mono">legacy_request_id</span> sont des références logiques, jamais des clés étrangères entre bases.</li>
+    <li><strong>Dénormalisation volontaire :</strong> <span class="mono">patient_name</span>, <span class="mono">doctor_name</span> et <span class="mono">analysis_name</span> sont copiés dans les tables de lecture pour éviter les appels réseau à chaque affichage.</li>
+    <li><strong>Statuts :</strong> rendez-vous <span class="mono">SCHEDULED / CONFIRMED / COMPLETED / CANCELLED</span> ; ordonnance <span class="mono">ACTIVE / CANCELLED</span> ; analyse <span class="mono">REQUESTED / IN_PROGRESS / COMPLETED / VALIDATED / CANCELLED</span>.</li>
+    <li><strong>JPA / Hibernate :</strong> entités annotées, schéma créé/mis à jour par Hibernate (<span class="mono">hbm2ddl.auto = update</span>), scripts dans <span class="mono">database/init.sql</span>.</li>
+    <li><strong>Configuration :</strong> URL, utilisateur et mot de passe lus dans des variables d'environnement (<span class="mono">DB_URL</span>, <span class="mono">DB_USER</span>, <span class="mono">DB_PASSWORD</span>) avec valeurs de démonstration locales. Aucun secret n'est publié.</li>
+    <li><strong>Données de démonstration :</strong> 6 patients, 4 médecins, 3 rendez-vous, 1 ordonnance et 1 analyse validée sont insérés au premier démarrage si les tables sont vides.</li>
+    <li><strong>Persistance :</strong> les données restent présentes après l'arrêt et le redémarrage des services (bases MariaDB sur le disque).</li>
+  </ul>
+  <div class="note">Les 5 bases (<span class="mono">hospital_patient</span>, <span class="mono">hospital_appointment</span>, <span class="mono">hospital_prescription</span>, <span class="mono">hospital_lab</span>, <span class="mono">hospital_legacy</span>) sont créées par <span class="mono">database/init.sql</span>, puis les tables sont générées par Hibernate à partir des entités.</div>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 4</span></div>
+</div>
+
+<!-- ===================== PAGE 4 : ARCHITECTURE ===================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">4</span>Diagramme d'architecture</h2>
+  <div class="sec-line"></div>
+  <svg class="diagram" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="aBlue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2b7de9"/></marker>
+      <marker id="aGrey" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#64748b"/></marker>
+      <marker id="aOrange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d97706"/></marker>
+    </defs>
+    <!-- Users -->
+    <rect x="20" y="14" width="170" height="46" rx="10" fill="#eef4fb" stroke="#9dbce0"/>
+    <text x="105" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#17324f">Utilisateurs (4 rôles)</text>
+    <text x="105" y="49" text-anchor="middle" font-size="9" fill="#5b6f88">Admin, Accueil, Médecin, Laborantin</text>
+    <line x1="105" y1="60" x2="105" y2="90" stroke="#2b7de9" stroke-width="1.6" marker-end="url(#aBlue)"/>
+    <!-- Frontend -->
+    <rect x="20" y="92" width="170" height="64" rx="12" fill="#ede9fe" stroke="#9b87f5"/>
+    <text x="105" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#3b1c8c">Frontend React + Vite</text>
+    <text x="105" y="131" text-anchor="middle" font-size="9" fill="#5b4a8f">port 5173 - login, rôles</text>
+    <text x="105" y="144" text-anchor="middle" font-size="9" fill="#5b4a8f">tableaux de bord, SVG, animations</text>
+    <!-- Frontend to services -->
+    <path d="M190,110 L300,50" fill="none" stroke="#2b7de9" stroke-width="1.5" marker-end="url(#aBlue)"/>
+    <path d="M190,120 L300,118" fill="none" stroke="#2b7de9" stroke-width="1.5" marker-end="url(#aBlue)"/>
+    <path d="M190,132 L300,186" fill="none" stroke="#2b7de9" stroke-width="1.5" marker-end="url(#aBlue)"/>
+    <path d="M190,144 L300,254" fill="none" stroke="#2b7de9" stroke-width="1.5" marker-end="url(#aBlue)"/>
+    <text x="222" y="106" font-size="8.5" fill="#1257a6" font-weight="600" transform="rotate(-19 222 106)">HTTP / JSON</text>
+
+    <!-- REST services -->
+    <rect x="300" y="24" width="210" height="52" rx="10" fill="#e0edff" stroke="#2b7de9" stroke-width="1.4"/>
+    <text x="405" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b2e59">patient-service :8081</text>
+    <text x="405" y="61" text-anchor="middle" font-size="8.8" fill="#3f5a7c">Patients - CRUD, recherche, dossier</text>
+    <rect x="300" y="88" width="210" height="52" rx="10" fill="#e0edff" stroke="#2b7de9" stroke-width="1.4"/>
+    <text x="405" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b2e59">appointment-service :8082</text>
+    <text x="405" y="125" text-anchor="middle" font-size="8.8" fill="#3f5a7c">Médecins, rendez-vous, disponibilité</text>
+    <rect x="300" y="152" width="210" height="52" rx="10" fill="#e0edff" stroke="#2b7de9" stroke-width="1.4"/>
+    <text x="405" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b2e59">prescription-service :8083</text>
+    <text x="405" y="189" text-anchor="middle" font-size="8.8" fill="#3f5a7c">Ordonnances, médicaments, demandes labo</text>
+    <rect x="300" y="216" width="210" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="405" y="238" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b2e59">laboratory-service :8084</text>
+    <text x="405" y="253" text-anchor="middle" font-size="8.8" fill="#3f5a7c">Analyses, Saga, validation</text>
+    <text x="405" y="266" text-anchor="middle" font-size="8.6" fill="#1d4ed8" font-weight="600">+ client SOAP JAX-WS</text>
+
+    <!-- Databases -->
+    <rect x="575" y="30" width="170" height="40" rx="8" fill="#e7f8ef" stroke="#34b37a"/>
+    <text x="660" y="47" text-anchor="middle" font-size="8.6" fill="#166534" font-weight="700">MariaDB - base dédiée</text>
+    <text x="660" y="61" text-anchor="middle" font-size="9.6" fill="#14532d" font-family="Consolas, monospace">hospital_patient</text>
+    <rect x="575" y="94" width="170" height="40" rx="8" fill="#e7f8ef" stroke="#34b37a"/>
+    <text x="660" y="111" text-anchor="middle" font-size="8.6" fill="#166534" font-weight="700">MariaDB - base dédiée</text>
+    <text x="660" y="125" text-anchor="middle" font-size="9.6" fill="#14532d" font-family="Consolas, monospace">hospital_appointment</text>
+    <rect x="575" y="158" width="170" height="40" rx="8" fill="#e7f8ef" stroke="#34b37a"/>
+    <text x="660" y="175" text-anchor="middle" font-size="8.6" fill="#166534" font-weight="700">MariaDB - base dédiée</text>
+    <text x="660" y="189" text-anchor="middle" font-size="9.6" fill="#14532d" font-family="Consolas, monospace">hospital_prescription</text>
+    <rect x="575" y="226" width="170" height="40" rx="8" fill="#e7f8ef" stroke="#34b37a"/>
+    <text x="660" y="243" text-anchor="middle" font-size="8.6" fill="#166534" font-weight="700">MariaDB - base dédiée</text>
+    <text x="660" y="257" text-anchor="middle" font-size="9.6" fill="#14532d" font-family="Consolas, monospace">hospital_lab</text>
+    <line x1="510" y1="50" x2="573" y2="50" stroke="#64748b" stroke-width="1.4" marker-end="url(#aGrey)"/>
+    <line x1="510" y1="114" x2="573" y2="114" stroke="#64748b" stroke-width="1.4" marker-end="url(#aGrey)"/>
+    <line x1="510" y1="178" x2="573" y2="178" stroke="#64748b" stroke-width="1.4" marker-end="url(#aGrey)"/>
+    <line x1="510" y1="246" x2="573" y2="246" stroke="#64748b" stroke-width="1.4" marker-end="url(#aGrey)"/>
+    <text x="540" y="44" text-anchor="middle" font-size="8" fill="#64748b">JPA</text>
+    <text x="540" y="108" text-anchor="middle" font-size="8" fill="#64748b">JPA</text>
+    <text x="540" y="172" text-anchor="middle" font-size="8" fill="#64748b">JPA</text>
+    <text x="540" y="240" text-anchor="middle" font-size="8" fill="#64748b">JPA</text>
+
+    <!-- SOAP -->
+    <line x1="405" y1="276" x2="405" y2="364" stroke="#d97706" stroke-width="2" marker-end="url(#aOrange)"/>
+    <text x="414" y="308" font-size="9.4" fill="#b45309" font-weight="700">SOAP / XML</text>
+    <text x="414" y="321" font-size="8.4" fill="#b45309">submitAnalysisRequest</text>
+    <text x="414" y="333" font-size="8.4" fill="#b45309">getAnalysisStatus / Result</text>
+    <text x="414" y="345" font-size="8.4" fill="#b45309">WSDL : /legacy-lab?wsdl</text>
+    <rect x="300" y="366" width="210" height="54" rx="10" fill="#ffedd5" stroke="#e8862e" stroke-width="1.8"/>
+    <text x="405" y="388" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c2d12">legacy-lab-soap-service :8085</text>
+    <text x="405" y="403" text-anchor="middle" font-size="8.8" fill="#8a4a1d">Système hérité simulé (JAX-WS / Metro)</text>
+    <rect x="575" y="373" width="170" height="40" rx="8" fill="#e7f8ef" stroke="#34b37a"/>
+    <text x="660" y="390" text-anchor="middle" font-size="8.6" fill="#166534" font-weight="700">MariaDB - base dédiée</text>
+    <text x="660" y="404" text-anchor="middle" font-size="9.6" fill="#14532d" font-family="Consolas, monospace">hospital_legacy</text>
+    <line x1="510" y1="393" x2="573" y2="393" stroke="#64748b" stroke-width="1.4" marker-end="url(#aGrey)"/>
+    <text x="540" y="387" text-anchor="middle" font-size="8" fill="#64748b">JPA</text>
+
+    <!-- notes -->
+    <rect x="20" y="180" width="228" height="120" rx="10" fill="#f7fafd" stroke="#cfdcea" stroke-dasharray="4 3"/>
+    <text x="32" y="199" font-size="10" font-weight="700" fill="#17324f">Appels REST entre services</text>
+    <text x="32" y="216" font-size="8.6" fill="#3f5a7c">appointment → patient : le patient existe</text>
+    <text x="32" y="231" font-size="8.6" fill="#3f5a7c">prescription → patient : le patient existe</text>
+    <text x="32" y="246" font-size="8.6" fill="#3f5a7c">prescription → laboratory : demande d'analyse</text>
+    <text x="32" y="261" font-size="8.6" fill="#3f5a7c">laboratory → patient, prescription : contrôles</text>
+    <text x="32" y="276" font-size="8.6" fill="#3f5a7c">Chaque service = 1 base = 1 port</text>
+    <text x="32" y="291" font-size="8.6" fill="#b45309">Échec d'appel REST → 502 Bad Gateway</text>
+
+    <rect x="20" y="330" width="228" height="90" rx="10" fill="#f7fafd" stroke="#cfdcea" stroke-dasharray="4 3"/>
+    <text x="32" y="349" font-size="10" font-weight="700" fill="#17324f">Légende</text>
+    <rect x="32" y="358" width="14" height="10" rx="3" fill="#e0edff" stroke="#2b7de9"/>
+    <text x="52" y="367" font-size="8.6" fill="#3f5a7c">Service REST (JAX-RS / Jersey)</text>
+    <rect x="32" y="375" width="14" height="10" rx="3" fill="#ffedd5" stroke="#e8862e"/>
+    <text x="52" y="384" font-size="8.6" fill="#3f5a7c">Service SOAP hérité (JAX-WS / WSDL)</text>
+    <rect x="32" y="392" width="14" height="10" rx="3" fill="#e7f8ef" stroke="#34b37a"/>
+    <text x="52" y="401" font-size="8.6" fill="#3f5a7c">Base MariaDB propre au service</text>
+  </svg>
+  <div class="figcap">Figure 1 - Architecture : 4 services REST indépendants, 1 service SOAP hérité, 5 bases MariaDB, interface React.</div>
+
+  <h3>Lecture du diagramme</h3>
+  <ul>
+    <li>L'interface appelle chaque service REST directement en HTTP/JSON (ports 8081 à 8084).</li>
+    <li>Chaque service écrit uniquement dans sa base MariaDB via JPA/Hibernate.</li>
+    <li><span class="mono">laboratory-service</span> joue le rôle de passerelle : il valide la demande auprès des services REST puis appelle le système hérité en SOAP/XML.</li>
+    <li>Le système SOAP hérité (port 8085) garde son propre contrat WSDL et sa propre base <span class="mono">hospital_legacy</span>.</li>
+  </ul>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 5</span></div>
+</div>
+
+<!-- ===================== PAGE 5 : SEQUENCE ===================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">5</span>Diagramme de séquence du flux critique avec cas d'échec</h2>
+  <div class="sec-line"></div>
+  <p class="lead">Flux critique : demande d'une analyse de laboratoire par le médecin (REST → saga → SOAP hérité), avec le cas d'échec
+  SOAP et la compensation, puis le traitement par le technicien et la validation du résultat.</p>
+
+  <svg class="diagram" viewBox="0 0 760 506" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="sBlue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2b7de9"/></marker>
+      <marker id="sOrange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d97706"/></marker>
+      <marker id="sRed" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#dc2626"/></marker>
+      <marker id="sGrey" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/></marker>
+    </defs>
+
+    <!-- lifelines headers -->
+    <rect x="15" y="8" width="140" height="40" rx="9" fill="#ede9fe" stroke="#9b87f5"/>
+    <text x="85" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b1c8c">Frontend / Acteur</text>
+    <text x="85" y="39" text-anchor="middle" font-size="8.4" fill="#5b4a8f">médecin, technicien</text>
+    <rect x="200" y="8" width="210" height="40" rx="9" fill="#dbeafe" stroke="#2b7de9"/>
+    <text x="305" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b2e59">laboratory-service :8084</text>
+    <text x="305" y="39" text-anchor="middle" font-size="8.4" fill="#3f5a7c">orchestrateur de la Saga</text>
+    <rect x="440" y="8" width="120" height="40" rx="9" fill="#e7f8ef" stroke="#34b37a"/>
+    <text x="500" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">BDD</text>
+    <text x="500" y="39" text-anchor="middle" font-size="8.4" fill="#166534">hospital_lab</text>
+    <rect x="580" y="8" width="165" height="40" rx="9" fill="#ffedd5" stroke="#e8862e"/>
+    <text x="662" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c2d12">legacy-lab-soap :8085</text>
+    <text x="662" y="39" text-anchor="middle" font-size="8.4" fill="#8a4a1d">système hérité SOAP</text>
+
+    <!-- lifelines -->
+    <line x1="85" y1="48" x2="85" y2="492" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="305" y1="48" x2="305" y2="492" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="500" y1="48" x2="500" y2="492" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="662" y1="48" x2="662" y2="492" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+    <!-- messages -->
+    <line x1="85" y1="74" x2="302" y2="74" stroke="#2b7de9" stroke-width="1.6" marker-end="url(#sBlue)"/>
+    <text x="192" y="68" text-anchor="middle" font-size="8.8" fill="#17324f" font-weight="600">POST /api/analyses (JSON)</text>
+
+    <path d="M305,92 h36 v14 h-36" fill="none" stroke="#2b7de9" stroke-width="1.4" marker-end="url(#sBlue)"/>
+    <text x="348" y="102" font-size="8.5" fill="#17324f">Vérifie patient + ordonnance (REST 8081 / 8083)</text>
+
+    <line x1="305" y1="122" x2="497" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#sGrey)"/>
+    <text x="400" y="116" text-anchor="middle" font-size="8.8" fill="#17324f">INSERT analyse statut = REQUESTED</text>
+
+    <line x1="305" y1="146" x2="659" y2="146" stroke="#d97706" stroke-width="1.8" marker-end="url(#sOrange)"/>
+    <text x="480" y="140" text-anchor="middle" font-size="8.8" fill="#b45309" font-weight="700">submitAnalysisRequest (SOAP/XML, WSDL)</text>
+
+    <line x1="662" y1="170" x2="308" y2="170" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#sOrange)"/>
+    <text x="480" y="164" text-anchor="middle" font-size="8.8" fill="#b45309">requestId = LEG-2026-0007 (RECEIVED)</text>
+
+    <line x1="305" y1="194" x2="497" y2="194" stroke="#475569" stroke-width="1.5" marker-end="url(#sGrey)"/>
+    <text x="400" y="188" text-anchor="middle" font-size="8.8" fill="#17324f">UPDATE legacy_request_id, statut = IN_PROGRESS</text>
+
+    <line x1="305" y1="218" x2="88" y2="218" stroke="#2b7de9" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#sBlue)"/>
+    <text x="195" y="212" text-anchor="middle" font-size="8.8" fill="#17324f" font-weight="600">201 Created (JSON : id, legacyRequestId)</text>
+
+    <!-- ALT failure frame -->
+    <rect x="150" y="236" width="596" height="120" rx="7" fill="#fff5f5" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="6 4"/>
+    <rect x="150" y="236" width="236" height="18" fill="#fee2e2"/>
+    <text x="158" y="249" font-size="8.8" fill="#b91c1c" font-weight="700">alt [échec SOAP : arrêt, timeout, fault]</text>
+
+    <line x1="662" y1="280" x2="308" y2="280" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#sRed)"/>
+    <text x="480" y="274" text-anchor="middle" font-size="8.6" fill="#b91c1c" font-weight="600">X timeout / service indisponible / InvalidRequestFault</text>
+
+    <line x1="305" y1="306" x2="497" y2="306" stroke="#dc2626" stroke-width="1.6" marker-end="url(#sRed)"/>
+    <text x="400" y="300" text-anchor="middle" font-size="8.8" fill="#b91c1c">UPDATE statut = CANCELLED (compensation)</text>
+
+    <line x1="305" y1="336" x2="88" y2="336" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#sRed)"/>
+    <text x="196" y="330" text-anchor="middle" font-size="8.8" fill="#b91c1c" font-weight="600">502 Bad Gateway (ou 400 si requête invalide)</text>
+
+    <!-- success continuation -->
+    <line x1="85" y1="384" x2="302" y2="384" stroke="#2b7de9" stroke-width="1.6" marker-end="url(#sBlue)"/>
+    <text x="192" y="378" text-anchor="middle" font-size="8.8" fill="#17324f">POST /{id}/start → IN_PROGRESS</text>
+
+    <line x1="85" y1="410" x2="302" y2="410" stroke="#2b7de9" stroke-width="1.6" marker-end="url(#sBlue)"/>
+    <text x="192" y="404" text-anchor="middle" font-size="8.8" fill="#17324f">POST /{id}/fetch-result</text>
+    <line x1="305" y1="424" x2="659" y2="424" stroke="#d97706" stroke-width="1.5" marker-end="url(#sOrange)"/>
+    <text x="482" y="438" text-anchor="middle" font-size="8.5" fill="#b45309">getAnalysisStatus puis getAnalysisResult (SOAP)</text>
+
+    <line x1="305" y1="456" x2="497" y2="456" stroke="#475569" stroke-width="1.5" marker-end="url(#sGrey)"/>
+    <text x="400" y="450" text-anchor="middle" font-size="8.8" fill="#17324f">UPDATE COMPLETED + résultat, unité, référence</text>
+
+    <line x1="85" y1="482" x2="302" y2="482" stroke="#2b7de9" stroke-width="1.6" marker-end="url(#sBlue)"/>
+    <text x="192" y="476" text-anchor="middle" font-size="8.8" fill="#17324f" font-weight="600">POST /{id}/validate (médecin) → VALIDATED</text>
+  </svg>
+  <div class="figcap">Figure 2 - Flux critique : création de l'analyse, appel SOAP, compensation en cas d'échec, traitement et validation.</div>
+
+  <h3>Cas d'échec couverts</h3>
+  <table>
+    <tr><th style="width:28%">Événement</th><th style="width:26%">Réaction du service</th><th>Réponse à l'appelant</th></tr>
+    <tr><td>Service SOAP arrêté ou timeout</td><td>Compensation : analyse passée en <span class="mono">CANCELLED</span> (la trace reste en base)</td><td><strong>502 Bad Gateway</strong> avec message "Saga compensated"</td></tr>
+    <tr><td>SOAP <span class="mono">InvalidRequestFault</span> (code d'analyse inconnu, champ manquant)</td><td>Compensation : analyse <span class="mono">CANCELLED</span></td><td><strong>400 Bad Request</strong></td></tr>
+    <tr><td>SOAP <span class="mono">ResultNotAvailableFault</span> (résultat pas encore prêt)</td><td>Aucune compensation : l'analyse reste <span class="mono">IN_PROGRESS</span></td><td><strong>409 Conflict</strong> "Result not ready"</td></tr>
+    <tr><td>Patient ou ordonnance inexistant (REST)</td><td>Aucune analyse créée</td><td><strong>404 Not Found</strong></td></tr>
+    <tr><td>Doctor / patient service indisponible pendant la validation</td><td>Aucune écriture locale</td><td><strong>502 Bad Gateway</strong></td></tr>
+  </table>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 6</span></div>
+</div>
+<!-- ===================== PAGE 6 : TESTS ===================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">6</span>Tests, gestion des erreurs et démonstration</h2>
+  <div class="sec-line"></div>
+
+  <div class="kpi-row">
+    <div class="kpi"><strong>56 / 56</strong><span>vérifications API réussies (0 échec)</span></div>
+    <div class="kpi"><strong>4 + 1</strong><span>services REST + service SOAP testés</span></div>
+    <div class="kpi"><strong>5</strong><span>scénarios de panne vérifiés</span></div>
+    <div class="kpi"><strong>7</strong><span>faults SOAP typés</span></div>
+  </div>
+
+  <h3>Conformité au cahier des charges commun</h3>
+  <table>
+    <tr><th style="width:27%">Exigence</th><th>Réponse dans le projet</th></tr>
+    <tr><td>Architecture en couches : model / service / resource (RestRouter)</td><td>Chaque service contient <span class="mono">model</span>, <span class="mono">repository</span>, <span class="mono">service</span> (interface + implémentation), <span class="mono">resource</span>, <span class="mono">config</span> (<span class="mono">RestRouter</span> avec <span class="mono">@ApplicationPath("/api")</span>) et <span class="mono">web.xml</span>.</td></tr>
+    <tr><td>Persistance JPA / Hibernate avec <span class="mono">persistence.xml</span></td><td>5 unités de persistance (<span class="mono">META-INF/persistence.xml</span>), entités annotées, dépôts JPA, schéma généré par Hibernate.</td></tr>
+    <tr><td>API REST : au moins 4 méthodes HTTP et réponses JSON</td><td><span class="mono">GET, POST, PUT, DELETE</span> sur les patients, rendez-vous, ordonnances et analyses, plus des actions métier (<span class="mono">confirm</span>, <span class="mono">cancel</span>, <span class="mono">start</span>, <span class="mono">fetch-result</span>, <span class="mono">validate</span>).</td></tr>
+    <tr><td>Gestion des erreurs : codes HTTP corrects (200, 201, 404, 400, 500)</td><td>Format d'erreur JSON unique via des <span class="mono">ExceptionMapper</span> partagés : 200, 201, 204, 400, 404, 409, 500 et 502 (service distant indisponible).</td></tr>
+    <tr><td>Tests : collection Postman exportée</td><td><span class="mono">postman/HospitalSOA.postman_collection.json</span> : 6 dossiers (Patients, Rendez-vous, Ordonnances, Laboratoire, SOAP, Scénarios d'échec) avec scripts de test <span class="mono">pm.test</span>.</td></tr>
+    <tr><td>Documentation : README (installation, URLs, exemples)</td><td><span class="mono">README.md</span>, <span class="mono">docs/INSTALLATION.md</span>, <span class="mono">docs/ARCHITECTURE.md</span>, <span class="mono">docs/SEQUENCE.md</span>, <span class="mono">docs/RAPPORT.md</span> et ce PDF.</td></tr>
+  </table>
+
+  <h3>Tests réalisés</h3>
+  <table>
+    <tr><th style="width:22%">Domaine</th><th>Points vérifiés</th></tr>
+    <tr><td><strong>Patients</strong></td><td>Création (201), liste, recherche, détail, modification (PUT), désactivation (DELETE), réactivation, erreurs 404 / 400 (email invalide, date future).</td></tr>
+    <tr><td><strong>Rendez-vous</strong></td><td>Création, conflit de créneau pour un même médecin (409), disponibilité (<span class="mono">availability</span>), annulation puis réutilisation du créneau, confirmation, clôture, filtres médecin / patient / statut, patient inexistant (404 / 502).</td></tr>
+    <tr><td><strong>Ordonnances</strong></td><td>Création avec plusieurs médicaments, lecture, modification, annulation, suppression, demande d'analyse depuis l'ordonnance.</td></tr>
+    <tr><td><strong>Laboratoire</strong></td><td>Catalogue (CBC, GLUCOSE, CHOLESTEROL), création avec référence legacy, démarrage, récupération du résultat, validation, double validation refusée (409), annulation, suppression.</td></tr>
+    <tr><td><strong>SOAP</strong></td><td>WSDL accessible, appels SOAP/XML bruts valides, <span class="mono">InvalidRequestFault</span>, <span class="mono">RequestNotFoundFault</span>, <span class="mono">ResultNotAvailableFault</span>, XML invalide.</td></tr>
+    <tr><td><strong>Scénarios d'échec</strong></td><td>Service SOAP arrêté → 502 + analyse <span class="mono">CANCELLED</span> ; patient-service arrêté → 502 ; résultat demandé trop tôt → 409 ; code inconnu → 400 ; rendez-vous en chevauchement → 409.</td></tr>
+    <tr><td><strong>Connexion et inscription</strong></td><td>Création de compte avec rôle (médecin testé), refus des doublons, mot de passe trop court refusé, reconnexion avec le compte créé, déconnexion, menus filtrés par rôle.</td></tr>
+    <tr><td><strong>Parcours complet</strong></td><td>Patient → rendez-vous → ordonnance → demande d'analyse → SOAP → démarrage → résultat → validation, dans l'API et dans le navigateur (analyse réelle « Total Cholesterol », référence <span class="mono">LEG-2026-0007</span>, résultat 192 mg/dL validé).</td></tr>
+  </table>
+
+  <div class="note"><strong>Commande de test automatique :</strong> <span class="mono">node scripts/api-test.mjs</span> → résultat observé : <strong>56 passed, 0 failed</strong>. Les scénarios de panne ont aussi été vérifiés à la main (arrêt puis redémarrage des services). Les mêmes requêtes sont disponibles dans la collection Postman.</div>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 7</span></div>
+</div>
+
+<!-- ===================== PAGE 7 : LOGIN + ROLES ===================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">7</span>Authentification, rôles et interface</h2>
+  <div class="sec-line"></div>
+  <p class="lead">L'application commence par un écran de connexion et d'inscription. Un nouvel utilisateur crée son compte en choisissant son rôle (administrateur, réceptionniste, médecin ou technicien de laboratoire). Chaque rôle possède aussi un compte de démonstration et son propre tableau de bord.
+  Les menus et les actions sont filtrés par rôle ; la session est conservée dans le navigateur et un bouton permet de se déconnecter.</p>
+
+  <table>
+    <tr><th style="width:17%">Rôle</th><th style="width:27%">Compte de démonstration</th><th>Tableau de bord et droits</th></tr>
+    <tr><td><strong>Administrateur</strong></td><td><span class="mono">admin@hospital.tn / admin123</span></td><td>Vue système : santé des 5 services (REST + SOAP) avec temps de réponse, répartition des analyses (anneau), rendez-vous par statut (barres), accès à tous les modules.</td></tr>
+    <tr><td><strong>Réceptionniste</strong></td><td><span class="mono">reception@hospital.tn / reception123</span></td><td>Accueil : planning du jour, prochains rendez-vous, nouveaux patients, boutons rapides. Droits : patients + rendez-vous.</td></tr>
+    <tr><td><strong>Médecin</strong></td><td><span class="mono">doctor@hospital.tn / doctor123</span></td><td>Cabinet : résultats à valider (bouton Valider), prochains rendez-vous, ordonnances récentes. Droits : ordonnances, demandes et validation d'analyses, rendez-vous.</td></tr>
+    <tr><td><strong>Technicien de laboratoire</strong></td><td><span class="mono">lab@hospital.tn / lab123</span></td><td>Banc de laboratoire : file d'échantillons (Démarrer, Récupérer le résultat), état de la passerelle SOAP héritée (WSDL, opérations, références). Droits : traitement des analyses.</td></tr>
+  </table>
+
+  <h3>Design et ergonomie</h3>
+  <ul>
+    <li>Palette blanche et bleu clair, cartes, badges de statut, formulaires validés, messages d'erreur du backend.</li>
+    <li>Icônes SVG intégrées, bannière par rôle, animations (apparition, survol, pouls, électrocardiogramme sur la connexion).</li>
+    <li>Aucune donnée fictive côté client : toutes les valeurs viennent des services réels.</li>
+  </ul>
+
+  <div class="p8"><h3>Écrans de l'application</h3>
+  <div class="two" style="margin-top:6px">
+    <div style="flex:0 0 40%">
+      <img class="shot" src="screenshots/05-login.png" alt="Page de connexion">
+      <div class="figcap">Figure 3 - Connexion et comptes de démonstration.</div>
+    </div>
+    <div>
+      <img class="shot" src="screenshots/09-signup.png" alt="Création de compte avec choix du rôle">
+      <div class="figcap">Figure 4 - Création de compte avec choix du rôle.</div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:8px">
+    <div>
+      <img class="shot" src="screenshots/06-admin-dashboard.png" alt="Tableau de bord administrateur">
+      <div class="figcap">Figure 5 - Tableau de bord administrateur.</div>
+    </div>
+    <div>
+      <img class="shot" src="screenshots/07-doctor-dashboard.png" alt="Tableau de bord médecin">
+      <div class="figcap">Figure 6 - Tableau de bord médecin.</div>
+    </div>
+  </div>
+  </div>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 8</span></div>
+</div>
+
+<!-- ===================== PAGE 8 : REPARTITION + CONCLUSION ===================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">8</span>Répartition du travail entre les membres</h2>
+  <div class="sec-line"></div>
+  <table>
+    <tr><th style="width:26%">Tâche</th><th style="width:22%">Responsable</th><th>Livrable</th></tr>
+    <tr><td>Étude de l'énoncé et architecture</td><td>Ranim Abich Ben Khaled, Islem Taher</td><td>Découpage en 4 services REST + 1 service SOAP, diagrammes d'architecture et de séquence</td></tr>
+    <tr><td>Bases de données et JPA</td><td>Ranim Abich Ben Khaled</td><td><span class="mono">database/init.sql</span>, 5 fichiers <span class="mono">persistence.xml</span>, entités, données de démonstration</td></tr>
+    <tr><td>Services REST patients, rendez-vous, ordonnances</td><td>Ranim Abich Ben Khaled</td><td>Modules <span class="mono">patient-service</span>, <span class="mono">appointment-service</span>, <span class="mono">prescription-service</span></td></tr>
+    <tr><td>Service laboratoire, SOAP hérité, Saga</td><td>Islem Taher</td><td><span class="mono">legacy-lab-soap-contract</span>, <span class="mono">legacy-lab-soap-service</span>, <span class="mono">laboratory-service</span>, WSDL, client JAX-WS</td></tr>
+    <tr><td>Interface React, connexion, inscription et rôles</td><td>Islem Taher</td><td><span class="mono">hospital-frontend</span> : connexion, création de compte avec rôle, 4 tableaux de bord, pages métier, animations et SVG</td></tr>
+    <tr><td>Tests et documentation</td><td>Ranim Abich Ben Khaled, Islem Taher</td><td>Collection Postman, <span class="mono">scripts/api-test.mjs</span> (56 vérifications), README, guide d'installation, rapport</td></tr>
+    <tr><td>Intégration Eclipse et démonstration</td><td>Ranim Abich Ben Khaled, Islem Taher</td><td>Projets Maven importés dans Eclipse, services lancés, captures d'écran, dépôt GitHub</td></tr>
+  </table>
+  <div class="note amber"><strong>Équipe :</strong> projet réalisé en binôme par <strong>Ranim Abich Ben Khaled</strong> et <strong>Islem Taher</strong> (3ème année Licence Informatique, ESSTHS, 2026-2027).</div>
+
+  <h3>Difficultés rencontrées et solutions</h3>
+  <ul>
+    <li><strong>Compatibilité Java 21 / Jakarta EE :</strong> Jersey 3 (conteneur Tomcat 10.1 embarqué) remplace Jetty, et JAX-WS RI (Metro 4) remplace CXF, incompatible avec Java 21.</li>
+    <li><strong>Chargement du WSDL :</strong> le client lit un instantané du WSDL dans le classpath et surcharge l'URL du point d'accès par variable d'environnement ; les délais d'appel sont configurables.</li>
+    <li><strong>Base MariaDB :</strong> après un blocage du moteur InnoDB, les bases ont été recréées proprement et le schéma régénéré par Hibernate.</li>
+    <li><strong>Port 8080 occupé</strong> par un autre logiciel du poste : chaque service utilise son propre port (8081 à 8085).</li>
+  </ul>
+
+  <h3>Conclusion et originalité</h3>
+  <p>Le projet réalise une application distribuée complète et démontrable : 4 services REST indépendants avec leur base, un service SOAP hérité
+  avec un vrai WSDL et des faults typés, une intégration REST → SOAP réelle, une Saga avec compensation, une interface à 4 rôles avec
+  tableaux de bord dédiés, une collection Postman et 56 tests automatisés. Points originaux : interrogation en direct de la santé des services
+  depuis le tableau de bord administrateur, visualisation graphique SVG de l'activité, et compensation de Saga visible dans la base après une panne SOAP.</p>
+  <p><strong>Perspectives :</strong> authentification JWT par service, passerelle API unique, notification des patients, passage à des événements pour une saga multi-étapes.</p>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 9</span></div>
+</div>
+<div class="page">
+  <h2 class="sec"><span class="num">A</span>Annexe - URLs, commandes et démonstration</h2>
+  <div class="sec-line"></div>
+  <table>
+    <tr><th style="width:34%">Élément</th><th>Valeur</th></tr>
+    <tr><td>Application web</td><td><span class="mono">http://127.0.0.1:5173/</span></td></tr>
+    <tr><td>Services REST</td><td><span class="mono">http://127.0.0.1:8081/api/patients</span> - <span class="mono">:8082/api/appointments</span> - <span class="mono">:8083/api/prescriptions</span> - <span class="mono">:8084/api/analyses</span></td></tr>
+    <tr><td>Service SOAP et WSDL</td><td><span class="mono">http://127.0.0.1:8085/legacy-lab</span> - <span class="mono">http://127.0.0.1:8085/legacy-lab?wsdl</span></td></tr>
+    <tr><td>Dépôt GitHub</td><td><span class="mono">https://github.com/ranyymab/systeme-hospitalier-interoperable</span></td></tr>
+    <tr><td>Tests et démarrage</td><td><span class="mono">node scripts/api-test.mjs</span> - <span class="mono">bash scripts/start-all.sh</span> - <span class="mono">mvn clean install -DskipTests</span></td></tr>
+  </table>
+  <h3>Démonstration en 6 étapes</h3>
+  <table>
+    <tr><th style="width:8%">Étape</th><th style="width:22%">Acteur</th><th>Action</th></tr>
+    <tr><td><strong>1</strong></td><td>Réceptionniste</td><td>Connexion, onglet Patients : « Register patient ».</td></tr>
+    <tr><td><strong>2</strong></td><td>Réceptionniste</td><td>Onglet Rendez-vous : « New appointment », vérifier la disponibilité, enregistrer.</td></tr>
+    <tr><td><strong>3</strong></td><td>Médecin</td><td>Dossier patient : onglets rendez-vous / ordonnances / historique ; création d'une ordonnance avec plusieurs médicaments.</td></tr>
+    <tr><td><strong>4</strong></td><td>Médecin</td><td>Ordonnance : « Request analysis » (CBC, GLUCOSE ou CHOLESTEROL) → analyse créée et envoyée en SOAP (référence LEG-2026-xxxx).</td></tr>
+    <tr><td><strong>5</strong></td><td>Technicien</td><td>Tableau de bord laboratoire : « Start », attendre environ 5 s, « Fetch result » (sinon 409).</td></tr>
+    <tr><td><strong>6</strong></td><td>Médecin</td><td>« Validate » : le résultat passe à VALIDATED et apparaît dans la page Résultats.</td></tr>
+  </table>
+  <div class="note">Démarrage rapide : MariaDB lancé, puis <span class="mono">mvn clean install -DskipTests</span>, <span class="mono">bash scripts/start-all.sh</span>, puis <span class="mono">cd hospital-frontend &amp;&amp; npm install &amp;&amp; npm run dev</span>. Ouvrir <span class="mono">http://127.0.0.1:5173/</span>. Tests : <span class="mono">node scripts/api-test.mjs</span>. Le projet s'ouvre aussi dans Eclipse (7 modules Maven, classes <span class="mono">Main</span> exécutables).</div>
+
+  <div class="footer"><span>Système Hospitalier Interopérable - SOA et Services Web</span><span>Page 10</span></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+{
+  "info": {
+    "name": "Systeme Hospitalier Interoperable - SOA",
+    "description": "Complete Postman collection: Patient, Appointment, Prescription, Laboratory REST APIs, SOAP legacy operations, error scenarios and the end-to-end workflow. Start all 5 services first (scripts/start-all.sh or run the Main classes in Eclipse).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "patientUrl", "value": "http://127.0.0.1:8081" },
+    { "key": "appointmentUrl", "value": "http://127.0.0.1:8082" },
+    { "key": "prescriptionUrl", "value": "http://127.0.0.1:8083" },
+    { "key": "labUrl", "value": "http://127.0.0.1:8084" },
+    { "key": "soapUrl", "value": "http://127.0.0.1:8085/legacy-lab" },
+    { "key": "patientId", "value": "1" },
+    { "key": "appointmentId", "value": "1" },
+    { "key": "prescriptionId", "value": "1" },
+    { "key": "analysisId", "value": "1" },
+    { "key": "legacyRequestId", "value": "LEG-2026-0001" },
+    { "key": "doctorId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Patients",
+      "item": [
+        {
+          "name": "List patients",
+          "request": { "method": "GET", "url": "{{patientUrl}}/api/patients" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK and JSON array', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+        },
+        {
+          "name": "Search patients",
+          "request": { "method": "GET", "url": "{{patientUrl}}/api/patients?q=trabelsi" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK search', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Register patient (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Salma\",\n  \"lastName\": \"Ben Amor\",\n  \"dateOfBirth\": \"1994-03-15\",\n  \"gender\": \"FEMALE\",\n  \"phone\": \"+216 22 333 444\",\n  \"email\": \"salma.benamor@example.tn\",\n  \"address\": \"10 Rue de Paris, Sousse\"\n}" },
+            "url": "{{patientUrl}}/api/patients"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 Created', function () { pm.response.to.have.status(201); });", "pm.test('id returned + Location header', function () { const j = pm.response.json(); pm.expect(j.id).to.be.a('number'); pm.collectionVariables.set('patientId', j.id); pm.expect(pm.response.headers.get('Location')).to.exist; });"] } }]
+        },
+        {
+          "name": "Register patient - invalid body (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"lastName\": \"MissingFields\"\n}" },
+            "url": "{{patientUrl}}/api/patients"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 Bad Request with JSON error', function () { pm.response.to.have.status(400); const j = pm.response.json(); pm.expect(j.status).to.eql(400); pm.expect(j.message).to.be.a('string'); });"] } }]
+        },
+        {
+          "name": "Get patient by id (200)",
+          "request": { "method": "GET", "url": "{{patientUrl}}/api/patients/{{patientId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Get missing patient (404)",
+          "request": { "method": "GET", "url": "{{patientUrl}}/api/patients/999999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404 Not Found', function () { pm.response.to.have.status(404); pm.expect(pm.response.json().status).to.eql(404); });"] } }]
+        },
+        {
+          "name": "Update patient (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Salma\",\n  \"lastName\": \"Ben Amor\",\n  \"dateOfBirth\": \"1994-03-15\",\n  \"gender\": \"FEMALE\",\n  \"phone\": \"+216 22 333 555\",\n  \"email\": \"salma.benamor@example.tn\",\n  \"address\": \"12 Rue de Paris, Sousse\"\n}" },
+            "url": "{{patientUrl}}/api/patients/{{patientId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK updated', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().phone).to.eql('+216 22 333 555'); });"] } }]
+        },
+        {
+          "name": "Deactivate patient (204)",
+          "request": { "method": "DELETE", "url": "{{patientUrl}}/api/patients/{{patientId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('204 No Content', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "Reactivate patient (200)",
+          "request": { "method": "POST", "url": "{{patientUrl}}/api/patients/{{patientId}}/reactivate" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK active', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().active).to.eql(true); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "2. Appointments",
+      "item": [
+        { "name": "List doctors", "request": { "method": "GET", "url": "{{appointmentUrl}}/api/doctors" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+        { "name": "List appointments", "request": { "method": "GET", "url": "{{appointmentUrl}}/api/appointments" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+        {
+          "name": "Create appointment (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"dateTime\": \"2027-02-10T09:00:00\",\n  \"durationMinutes\": 30,\n  \"reason\": \"Postman demo appointment\"\n}" },
+            "url": "{{appointmentUrl}}/api/appointments"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 Created SCHEDULED', function () { pm.response.to.have.status(201); const j = pm.response.json(); pm.expect(j.status).to.eql('SCHEDULED'); pm.collectionVariables.set('appointmentId', j.id); });"] } }]
+        },
+        {
+          "name": "Overlapping appointment (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"dateTime\": \"2027-02-10T09:15:00\",\n  \"durationMinutes\": 30\n}" },
+            "url": "{{appointmentUrl}}/api/appointments"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409 Conflict', function () { pm.response.to.have.status(409); });"] } }]
+        },
+        {
+          "name": "Unknown patient appointment (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": 999999,\n  \"doctorId\": {{doctorId}},\n  \"dateTime\": \"2027-02-11T09:00:00\",\n  \"durationMinutes\": 30\n}" },
+            "url": "{{appointmentUrl}}/api/appointments"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404 patient-service says patient does not exist', function () { pm.response.to.have.status(404); });"] } }]
+        },
+        {
+          "name": "Past date appointment (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"dateTime\": \"2020-01-01T09:00:00\",\n  \"durationMinutes\": 30\n}" },
+            "url": "{{appointmentUrl}}/api/appointments"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 Bad Request', function () { pm.response.to.have.status(400); });"] } }]
+        },
+        { "name": "Check availability", "request": { "method": "GET", "url": "{{appointmentUrl}}/api/appointments/availability?doctorId={{doctorId}}&dateTime=2027-02-10T09:15:00&durationMinutes=30" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('available=false', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().available).to.eql(false); });"] } }] },
+        {
+          "name": "Update appointment (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"dateTime\": \"2027-02-10T11:00:00\",\n  \"durationMinutes\": 45,\n  \"reason\": \"Moved by receptionist\"\n}" },
+            "url": "{{appointmentUrl}}/api/appointments/{{appointmentId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().durationMinutes).to.eql(45); });"] } }]
+        },
+        { "name": "Confirm appointment", "request": { "method": "POST", "url": "{{appointmentUrl}}/api/appointments/{{appointmentId}}/confirm" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('CONFIRMED', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('CONFIRMED'); });"] } }] },
+        { "name": "Complete appointment", "request": { "method": "POST", "url": "{{appointmentUrl}}/api/appointments/{{appointmentId}}/complete" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('COMPLETED', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('COMPLETED'); });"] } }] },
+        { "name": "Cancel completed appointment (409)", "request": { "method": "POST", "url": "{{appointmentUrl}}/api/appointments/{{appointmentId}}/cancel" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409 Conflict', function () { pm.response.to.have.status(409); });"] } }] }
+      ]
+    },
+    {
+      "name": "3. Prescriptions",
+      "item": [
+        { "name": "List prescriptions", "request": { "method": "GET", "url": "{{prescriptionUrl}}/api/prescriptions" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+        {
+          "name": "Create prescription with 2 items (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorName\": \"Dr Sami Khelifi\",\n  \"notes\": \"Postman demo prescription\",\n  \"items\": [\n    { \"medicationName\": \"Paracetamol 500 mg\", \"dosage\": \"1 tablet\", \"frequency\": \"3 times per day\", \"durationDays\": 5, \"instructions\": \"After meals\" },\n    { \"medicationName\": \"Vitamin D 1000 IU\", \"dosage\": \"1 capsule\", \"frequency\": \"Once per day\", \"durationDays\": 30, \"instructions\": \"Morning\" }\n  ]\n}" },
+            "url": "{{prescriptionUrl}}/api/prescriptions"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 Created with 2 items', function () { pm.response.to.have.status(201); const j = pm.response.json(); pm.expect(j.items.length).to.eql(2); pm.collectionVariables.set('prescriptionId', j.id); });"] } }]
+        },
+        {
+          "name": "Prescription without items (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorName\": \"Dr Sami Khelifi\",\n  \"items\": []\n}" },
+            "url": "{{prescriptionUrl}}/api/prescriptions"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 Bad Request', function () { pm.response.to.have.status(400); });"] } }]
+        },
+        { "name": "Get prescription", "request": { "method": "GET", "url": "{{prescriptionUrl}}/api/prescriptions/{{prescriptionId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK with items', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); });"] } }] },
+        {
+          "name": "Update prescription (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorName\": \"Dr Sami Khelifi\",\n  \"notes\": \"Updated by Postman\",\n  \"items\": [\n    { \"medicationName\": \"Paracetamol 500 mg\", \"dosage\": \"1 tablet\", \"frequency\": \"3 times per day\", \"durationDays\": 7, \"instructions\": \"After meals\" }\n  ]\n}" },
+            "url": "{{prescriptionUrl}}/api/prescriptions/{{prescriptionId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK 1 item', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.eql(1); });"] } }]
+        },
+        {
+          "name": "Request lab analysis from prescription (201, REST -> REST -> SOAP)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"analysisCode\": \"CBC\" }" },
+            "url": "{{prescriptionUrl}}/api/prescriptions/{{prescriptionId}}/lab-requests"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 analysis created with legacyRequestId', function () { pm.response.to.have.status(201); const j = pm.response.json(); pm.expect(j.legacyRequestId).to.be.a('string'); pm.collectionVariables.set('analysisId', j.id); pm.collectionVariables.set('legacyRequestId', j.legacyRequestId); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "4. Laboratory (REST + SOAP client)",
+      "item": [
+        { "name": "Analysis catalog", "request": { "method": "GET", "url": "{{labUrl}}/api/analyses/catalog" } },
+        { "name": "List analyses", "request": { "method": "GET", "url": "{{labUrl}}/api/analyses" } },
+        {
+          "name": "Create analysis (201, SOAP submitAnalysisRequest)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"prescriptionId\": {{prescriptionId}},\n  \"analysisCode\": \"GLUCOSE\",\n  \"requestedBy\": \"Dr Sami Khelifi\"\n}" },
+            "url": "{{labUrl}}/api/analyses"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 REQUESTED with legacyRequestId', function () { pm.response.to.have.status(201); const j = pm.response.json(); pm.expect(j.status).to.eql('REQUESTED'); pm.expect(j.legacyRequestId).to.be.a('string'); pm.collectionVariables.set('analysisId', j.id); pm.collectionVariables.set('legacyRequestId', j.legacyRequestId); });"] } }]
+        },
+        {
+          "name": "Create analysis with unknown code (400, SOAP InvalidRequestFault)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": {{patientId}},\n  \"analysisCode\": \"UNKNOWN_CODE\"\n}" },
+            "url": "{{labUrl}}/api/analyses"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 translated from SOAP fault', function () { pm.response.to.have.status(400); });"] } }]
+        },
+        { "name": "Start analysis (IN_PROGRESS, SOAP getAnalysisStatus)", "request": { "method": "POST", "url": "{{labUrl}}/api/analyses/{{analysisId}}/start" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 IN_PROGRESS', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('IN_PROGRESS'); });"] } }] },
+        { "name": "Fetch result too early (409, SOAP ResultNotAvailableFault)", "request": { "method": "POST", "url": "{{labUrl}}/api/analyses/{{analysisId}}/fetch-result" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409 Conflict (result not ready)', function () { pm.response.to.have.status(409); });"] } }] },
+        { "name": "Fetch result after 6s (200 COMPLETED, SOAP getAnalysisResult)", "request": { "method": "POST", "url": "{{labUrl}}/api/analyses/{{analysisId}}/fetch-result" }, "event": [{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["setTimeout(function(){}, 6000);"] } }, { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 COMPLETED with result', function () { pm.response.to.have.status(200); const j = pm.response.json(); pm.expect(j.status).to.eql('COMPLETED'); pm.expect(j.resultValue).to.be.a('string'); });"] } }] },
+        { "name": "Validate result (200 VALIDATED, doctor)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"validatedBy\": \"Dr Sami Khelifi\" }" }, "url": "{{labUrl}}/api/analyses/{{analysisId}}/validate" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 VALIDATED', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('VALIDATED'); });"] } }] },
+        { "name": "Get validated analysis", "request": { "method": "GET", "url": "{{labUrl}}/api/analyses/{{analysisId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 with result and validation', function () { pm.response.to.have.status(200); const j = pm.response.json(); pm.expect(j.resultValue).to.exist; pm.expect(j.validatedBy).to.exist; });"] } }] }
+      ]
+    },
+    {
+      "name": "5. SOAP legacy service (JAX-WS)",
+      "item": [
+        { "name": "Get WSDL", "request": { "method": "GET", "url": "{{soapUrl}}?wsdl" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 WSDL with 3 operations', function () { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.include('submitAnalysisRequest'); pm.expect(pm.response.text()).to.include('getAnalysisStatus'); pm.expect(pm.response.text()).to.include('getAnalysisResult'); });"] } }] },
+        {
+          "name": "SOAP getAnalysisStatus (200 XML)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "text/xml; charset=utf-8" }, { "key": "SOAPAction", "value": "\"\"" }],
+            "body": { "mode": "raw", "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://hospital.essths.tn/legacy/lab\"><soap:Body><ns:getAnalysisStatus><requestId>{{legacyRequestId}}</requestId></ns:getAnalysisStatus></soap:Body></soap:Envelope>" },
+            "url": "{{soapUrl}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 SOAP response with status', function () { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.include('getAnalysisStatusResponse'); });"] } }]
+        },
+        {
+          "name": "SOAP getAnalysisStatus unknown id (SOAP Fault RequestNotFoundFault)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "text/xml; charset=utf-8" }, { "key": "SOAPAction", "value": "\"\"" }],
+            "body": { "mode": "raw", "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://hospital.essths.tn/legacy/lab\"><soap:Body><ns:getAnalysisStatus><requestId>DOES-NOT-EXIST</requestId></ns:getAnalysisStatus></soap:Body></soap:Envelope>" },
+            "url": "{{soapUrl}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('SOAP Fault RequestNotFoundFault', function () { pm.response.to.have.status(500); pm.expect(pm.response.text()).to.include('RequestNotFoundFault'); });"] } }]
+        },
+        {
+          "name": "SOAP submitAnalysisRequest invalid code (SOAP Fault InvalidRequestFault)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "text/xml; charset=utf-8" }, { "key": "SOAPAction", "value": "\"\"" }],
+            "body": { "mode": "raw", "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://hospital.essths.tn/legacy/lab\"><soap:Body><ns:submitAnalysisRequest><ns:submitAnalysisRequest><patientRef>1</patientRef><analysisCode>BAD</analysisCode><requestedBy>postman</requestedBy></ns:submitAnalysisRequest></ns:submitAnalysisRequest></soap:Body></soap:Envelope>" },
+            "url": "{{soapUrl}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('SOAP Fault InvalidRequestFault', function () { pm.response.to.have.status(500); pm.expect(pm.response.text()).to.include('InvalidRequestFault'); });"] } }]
+        },
+        {
+          "name": "SOAP getAnalysisResult too early (SOAP Fault ResultNotAvailableFault)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "text/xml; charset=utf-8" }, { "key": "SOAPAction", "value": "\"\"" }],
+            "body": { "mode": "raw", "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://hospital.essths.tn/legacy/lab\"><soap:Body><ns:getAnalysisResult><requestId>{{legacyRequestId}}</requestId></ns:getAnalysisResult></soap:Body></soap:Envelope>" },
+            "url": "{{soapUrl}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('SOAP response or fault (ResultNotAvailableFault / result)', function () { pm.expect([200, 500]).to.include(pm.response.code); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "6. Failure scenarios (manual)",
+      "item": [
+        {
+          "name": "SOAP service stopped -> POST analysis returns 502 + compensation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": 2,\n  \"prescriptionId\": 1,\n  \"analysisCode\": \"CBC\",\n  \"requestedBy\": \"Dr Ines Bouazizi\"\n}" },
+            "url": "{{labUrl}}/api/analyses"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('502 Bad Gateway with compensation message', function () { pm.response.to.have.status(502); pm.expect(pm.response.json().message).to.include('compensated'); });"] } }]
+        },
+        {
+          "name": "patient-service stopped -> POST appointment returns 502",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"dateTime\": \"2027-03-01T10:00:00\",\n  \"durationMinutes\": 30\n}" },
+            "url": "{{appointmentUrl}}/api/appointments"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('502 Bad Gateway', function () { pm.response.to.have.status(502); });"] } }]
+        }
+      ]
+    }
+  ]
+}

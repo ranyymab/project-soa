@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Deployment descriptor for a standalone Jakarta EE 10 / Tomcat 10.1 deployment.
+     The project also runs without a server through its Main class (embedded Tomcat 10.1 + Jersey). -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaEE"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+  <display-name>Hospital REST service</display-name>
+  <servlet>
+    <servlet-name>JerseyJaxRsServlet</servlet-name>
+    <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+    <init-param>
+      <param-name>jakarta.ws.rs.Application</param-name>
+      <param-value>com.essths.hospital.REST_ROUTER_CLASS</param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>JerseyJaxRsServlet</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+</web-app>
